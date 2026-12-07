@@ -1,0 +1,81 @@
+- generic [ref=f11e1]:
+  - navigation [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - link "CampusFind logo CampusFind" [ref=f11e4] [cursor=pointer]:
+        - /url: /
+        - img "CampusFind logo" [ref=f11e5]
+        - generic [ref=f11e6]: CampusFind
+      - generic [ref=f11e7]:
+        - list [ref=f11e8]:
+          - listitem [ref=f11e9]:
+            - link "Home" [ref=f11e10] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f11e11]:
+            - link "Browse Items" [ref=f11e12] [cursor=pointer]:
+              - /url: /items
+          - listitem [ref=f11e13]:
+            - link "Report Lost" [ref=f11e14] [cursor=pointer]:
+              - /url: /report/lost
+          - listitem [ref=f11e15]:
+            - link "Report Found" [ref=f11e16] [cursor=pointer]:
+              - /url: /report/found
+          - listitem [ref=f11e17]:
+            - link "About" [ref=f11e18] [cursor=pointer]:
+              - /url: /about
+        - list [ref=f11e19]:
+          - listitem [ref=f11e20]:
+            - link "Login" [ref=f11e21] [cursor=pointer]:
+              - /url: /login
+          - listitem [ref=f11e22]:
+            - link "Register" [ref=f11e23] [cursor=pointer]:
+              - /url: /register
+  - main [ref=f11e24]:
+    - generic [ref=f11e26]:
+      - generic [ref=f11e27]:
+        - img "CampusFind logo" [ref=f11e28]
+        - heading "Welcome Back" [level=1] [ref=f11e29]
+        - paragraph [ref=f11e30]: Log in to report and claim items
+      - generic [ref=f11e31]:
+        - generic [ref=f11e32]:
+          - generic [ref=f11e33]: Email
+          - generic [ref=f11e34]:
+            - generic [ref=f11e35]: 
+            - textbox "Email" [active] [ref=f11e37]:
+              - /placeholder: you@campusfind.test
+        - generic [ref=f11e38]:
+          - generic [ref=f11e39]: Password
+          - generic [ref=f11e40]:
+            - generic [ref=f11e41]: 
+            - textbox "Password" [ref=f11e43]
+            - button "Show password" [ref=f11e44] [cursor=pointer]:
+              - generic [ref=f11e45]: 
+        - button " Login" [ref=f11e46] [cursor=pointer]:
+          - generic [ref=f11e47]: 
+          - text: Login
+      - paragraph [ref=f11e48]:
+        - text: Don't have an account?
+        - link "Register here" [ref=f11e49] [cursor=pointer]:
+          - /url: /register
+      - generic [ref=f11e50]:
+        - generic [ref=f11e51]:
+          - generic [ref=f11e52]: 
+          - text: Demo Accounts
+        - generic [ref=f11e53]:
+          - strong [ref=f11e54]: "Admin:"
+          - code [ref=f11e55]: admin@campusfind.test
+          - text: /
+          - code [ref=f11e56]: Admin123!
+        - generic [ref=f11e57]:
+          - strong [ref=f11e58]: "Student:"
+          - code [ref=f11e59]: student@campusfind.test
+          - text: /
+          - code [ref=f11e60]: Student123!
+  - contentinfo [ref=f11e61]:
+    - generic [ref=f11e62]:
+      - generic [ref=f11e63]:
+        - strong [ref=f11e64]: CampusFind
+        - text: — Smart Campus Lost & Found Management System
+      - generic [ref=f11e65]:
+        - text: BUBT · Dept. of CSE · Software Development Project IV · Group 11 ·
+        - link "About" [ref=f11e66] [cursor=pointer]:
+          - /url: /about

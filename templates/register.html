@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="box auth-box">
+        <div class="text-center mb-4">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CampusFind logo" width="56" height="56">
+            <h1 class="h3 fw-bold text-navy mt-2 mb-1">Create an Account</h1>
+            <p class="text-muted small mb-0">Join CampusFind with your BUBT details</p>
+        </div>
+        <form method="post" id="registerForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" required minlength="3" maxlength="60"
+                       autocomplete="name" placeholder="e.g. Most. Renajaj Shammia" value="{{ form.name }}">
+            </div>
+            <div class="mb-3">
+                <label for="student_id" class="form-label">Student ID</label>
+                <input type="text" class="form-control" id="student_id" name="student_id" required pattern="\d{6,15}"
+                       inputmode="numeric" placeholder="e.g. 21224103035" value="{{ form.student_id }}">
+                <div class="form-text">Digits only (6 to 15).</div>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required maxlength="100"
+                       autocomplete="email" placeholder="e.g. student@bubt.edu.bd" value="{{ form.email }}">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input type="password" class="form-control" id="password" name="password" required minlength="8" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <div class="form-text">At least 8 characters, with letters and numbers.</div>
+            </div>
+            <div class="mb-4">
+                <label for="confirm_password" class="form-label">Confirm Password</label>
+                <div class="input-group has-validation">
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="8" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="confirm_password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <div class="invalid-feedback">Passwords do not match.</div>
+                </div>
+            </div>
+            <button class="btn btn-navy w-100 py-2 fw-semibold" type="submit"><i class="bi bi-person-plus"></i> Register</button>
+        </form>
+        <p class="text-center mt-3 mb-0 small">Already registered? <a href="{{ url_for('login') }}" class="fw-semibold">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

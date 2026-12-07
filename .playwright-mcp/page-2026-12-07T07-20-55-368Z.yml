@@ -1,0 +1,328 @@
+- generic [active] [ref=f13e1]:
+  - navigation [ref=f13e2]:
+    - generic [ref=f13e3]:
+      - link "CampusFind logo CampusFind" [ref=f13e4] [cursor=pointer]:
+        - /url: /
+        - img "CampusFind logo" [ref=f13e5]
+        - generic [ref=f13e6]: CampusFind
+      - button "Toggle navigation" [ref=f13e7] [cursor=pointer]
+  - main [ref=f13e9]:
+    - generic [ref=f13e12]:
+      - generic [ref=f13e13]:
+        - generic [ref=f13e14]:
+          - generic [ref=f13e15]: 
+          - text: Bangladesh University of Business and Technology (BUBT)
+        - heading "Lost something on campus? Let's find it together." [level=1] [ref=f13e16]: Lost something on campus?Let's find it together.
+        - paragraph [ref=f13e17]: CampusFind helps BUBT students report lost items, post found items, get smart match suggestions and claim their belongings safely.
+        - generic [ref=f13e19]:
+          - generic [ref=f13e20]: 
+          - searchbox "Search items" [ref=f13e22]
+          - button "Search" [ref=f13e23] [cursor=pointer]
+        - generic [ref=f13e24]:
+          - generic [ref=f13e25]: "Quick browse:"
+          - link "ID Cards" [ref=f13e26] [cursor=pointer]:
+            - /url: /items?category=ID+Cards+%26+Documents
+          - link "Electronics" [ref=f13e27] [cursor=pointer]:
+            - /url: /items?category=Electronics
+          - link "Wallets" [ref=f13e28] [cursor=pointer]:
+            - /url: /items?category=Wallets+%26+Purses
+          - link "Keys" [ref=f13e29] [cursor=pointer]:
+            - /url: /items?category=Keys
+          - link "Bags" [ref=f13e30] [cursor=pointer]:
+            - /url: /items?category=Bags
+        - generic [ref=f13e31]:
+          - link " I Lost Something" [ref=f13e32] [cursor=pointer]:
+            - /url: /report/lost
+            - generic [ref=f13e33]: 
+            - text: I Lost Something
+          - link " I Found Something" [ref=f13e34] [cursor=pointer]:
+            - /url: /report/found
+            - generic [ref=f13e35]: 
+            - text: I Found Something
+      - text:    
+    - generic [ref=f13e37]:
+      - generic [ref=f13e39]:
+        - generic [ref=f13e40]:
+          - generic [ref=f13e41]: "7"
+          - generic [ref=f13e42]: Lost Reports
+        - generic [ref=f13e43]: 
+      - generic [ref=f13e46]:
+        - generic [ref=f13e47]:
+          - generic [ref=f13e48]: "9"
+          - generic [ref=f13e49]: Found Reports
+        - generic [ref=f13e50]: 
+      - generic [ref=f13e53]:
+        - generic [ref=f13e54]:
+          - generic [ref=f13e55]: "1"
+          - generic [ref=f13e56]: Items Returned
+        - generic [ref=f13e57]: 
+      - generic [ref=f13e60]:
+        - generic [ref=f13e61]:
+          - generic [ref=f13e62]: "3"
+          - generic [ref=f13e63]: Registered Students
+        - generic [ref=f13e64]: 
+    - generic [ref=f13e66]:
+      - generic [ref=f13e67]:
+        - generic [ref=f13e68]:
+          - heading " Recently Lost" [level=2] [ref=f13e69]:
+            - generic [ref=f13e70]: 
+            - text: Recently Lost
+          - paragraph [ref=f13e71]: Latest belongings reported missing on campus
+        - link "View all " [ref=f13e72] [cursor=pointer]:
+          - /url: /items?type=lost
+          - text: View all
+          - generic [ref=f13e73]: 
+      - generic [ref=f13e74]:
+        - generic [ref=f13e76]:
+          - generic [ref=f13e77]:
+            - img "White Earphones" [ref=f13e78]
+            - generic [ref=f13e80]:
+              - generic [ref=f13e81]: 
+              - text: Lost
+          - generic [ref=f13e82]:
+            - heading "White Earphones" [level=5] [ref=f13e83]
+            - paragraph [ref=f13e84]: White wireless earphones with charging case, lost during sports practice.
+            - generic [ref=f13e85]:
+              - generic [ref=f13e86]:
+                - generic [ref=f13e87]: 
+                - text: Electronics
+              - generic [ref=f13e88]:
+                - generic [ref=f13e89]: 
+                - text: Gymnasium
+              - generic [ref=f13e90]:
+                - generic [ref=f13e91]:
+                  - generic [ref=f13e92]: 
+                  - text: 2026-12-04
+                - generic [ref=f13e93]:
+                  - text: Details
+                  - generic [ref=f13e94]: 
+            - link "View White Earphones":
+              - /url: /item/13
+        - generic [ref=f13e96]:
+          - generic [ref=f13e97]:
+            - img "Green Notebook" [ref=f13e98]
+            - generic [ref=f13e100]:
+              - generic [ref=f13e101]: 
+              - text: Lost
+          - generic [ref=f13e102]:
+            - heading "Green Notebook" [level=5] [ref=f13e103]
+            - paragraph [ref=f13e104]: A5 green notebook with Data Structures class notes.
+            - generic [ref=f13e105]:
+              - generic [ref=f13e106]:
+                - generic [ref=f13e107]: 
+                - text: Books & Stationery
+              - generic [ref=f13e108]:
+                - generic [ref=f13e109]: 
+                - text: Computer Lab 3
+              - generic [ref=f13e110]:
+                - generic [ref=f13e111]:
+                  - generic [ref=f13e112]: 
+                  - text: 2026-11-29
+                - generic [ref=f13e113]:
+                  - text: Details
+                  - generic [ref=f13e114]: 
+            - link "View Green Notebook":
+              - /url: /item/11
+        - generic [ref=f13e116]:
+          - generic [ref=f13e117]:
+            - img "Scientific Calculator" [ref=f13e118]
+            - generic [ref=f13e120]:
+              - generic [ref=f13e121]: 
+              - text: Lost
+          - generic [ref=f13e122]:
+            - heading "Scientific Calculator" [level=5] [ref=f13e123]
+            - paragraph [ref=f13e124]: Casio calculator with my initials 'RU' scratched on the back.
+            - generic [ref=f13e125]:
+              - generic [ref=f13e126]:
+                - generic [ref=f13e127]: 
+                - text: Books & Stationery
+              - generic [ref=f13e128]:
+                - generic [ref=f13e129]: 
+                - text: Room 405
+              - generic [ref=f13e130]:
+                - generic [ref=f13e131]:
+                  - generic [ref=f13e132]: 
+                  - text: 2026-12-04
+                - generic [ref=f13e133]:
+                  - text: Details
+                  - generic [ref=f13e134]: 
+            - link "View Scientific Calculator":
+              - /url: /item/10
+        - generic [ref=f13e136]:
+          - generic [ref=f13e137]:
+            - img "Blue Backpack" [ref=f13e138]
+            - generic [ref=f13e140]:
+              - generic [ref=f13e141]: 
+              - text: Lost
+          - generic [ref=f13e142]:
+            - heading "Blue Backpack" [level=5] [ref=f13e143]
+            - paragraph [ref=f13e144]: Navy blue backpack with a laptop sleeve. Contains notebooks and a pencil box.
+            - generic [ref=f13e145]:
+              - generic [ref=f13e146]:
+                - generic [ref=f13e147]: 
+                - text: Bags
+              - generic [ref=f13e148]:
+                - generic [ref=f13e149]: 
+                - text: Academic Building 2, Room 305
+              - generic [ref=f13e150]:
+                - generic [ref=f13e151]:
+                  - generic [ref=f13e152]: 
+                  - text: 2026-11-30
+                - generic [ref=f13e153]:
+                  - text: Details
+                  - generic [ref=f13e154]: 
+            - link "View Blue Backpack":
+              - /url: /item/8
+      - generic [ref=f13e155]:
+        - generic [ref=f13e156]:
+          - heading " Recently Found" [level=2] [ref=f13e157]:
+            - generic [ref=f13e158]: 
+            - text: Recently Found
+          - paragraph [ref=f13e159]: Items turned in by helpful BUBT students
+        - link "View all " [ref=f13e160] [cursor=pointer]:
+          - /url: /items?type=found
+          - text: View all
+          - generic [ref=f13e161]: 
+      - generic [ref=f13e162]:
+        - generic [ref=f13e164]:
+          - generic [ref=f13e165]:
+            - img "USB Flash Drive" [ref=f13e166]
+            - generic [ref=f13e168]:
+              - generic [ref=f13e169]: 
+              - text: Found
+          - generic [ref=f13e170]:
+            - heading "USB Flash Drive" [level=5] [ref=f13e171]
+            - paragraph [ref=f13e172]: 32GB silver USB pen drive found plugged into a lab computer.
+            - generic [ref=f13e173]:
+              - generic [ref=f13e174]:
+                - generic [ref=f13e175]: 
+                - text: Electronics
+              - generic [ref=f13e176]:
+                - generic [ref=f13e177]: 
+                - text: Computer Lab 1
+              - generic [ref=f13e178]:
+                - generic [ref=f13e179]:
+                  - generic [ref=f13e180]: 
+                  - text: 2026-12-06
+                - generic [ref=f13e181]:
+                  - text: Details
+                  - generic [ref=f13e182]: 
+            - link "View USB Flash Drive":
+              - /url: /item/16
+        - generic [ref=f13e184]:
+          - generic [ref=f13e185]:
+            - img "Water Bottle" [ref=f13e186]
+            - generic [ref=f13e187]:
+              - generic [ref=f13e188]:
+                - generic [ref=f13e189]: 
+                - text: Found
+              - generic [ref=f13e190]:
+                - generic [ref=f13e191]: 
+                - text: Claimed
+          - generic [ref=f13e192]:
+            - heading "Water Bottle" [level=5] [ref=f13e193]
+            - paragraph [ref=f13e194]: Blue steel water bottle with university sticker.
+            - generic [ref=f13e195]:
+              - generic [ref=f13e196]:
+                - generic [ref=f13e197]: 
+                - text: Others
+              - generic [ref=f13e198]:
+                - generic [ref=f13e199]: 
+                - text: Playground
+              - generic [ref=f13e200]:
+                - generic [ref=f13e201]:
+                  - generic [ref=f13e202]: 
+                  - text: 2026-12-03
+                - generic [ref=f13e203]:
+                  - text: Details
+                  - generic [ref=f13e204]: 
+            - link "View Water Bottle":
+              - /url: /item/15
+        - generic [ref=f13e206]:
+          - generic [ref=f13e207]:
+            - img "Black Umbrella" [ref=f13e208]
+            - generic [ref=f13e209]:
+              - generic [ref=f13e210]:
+                - generic [ref=f13e211]: 
+                - text: Found
+              - generic [ref=f13e212]:
+                - generic [ref=f13e213]: 
+                - text: Returned
+          - generic [ref=f13e214]:
+            - heading "Black Umbrella" [level=5] [ref=f13e215]
+            - paragraph [ref=f13e216]: Large black folding umbrella found at the main gate.
+            - generic [ref=f13e217]:
+              - generic [ref=f13e218]:
+                - generic [ref=f13e219]: 
+                - text: Accessories
+              - generic [ref=f13e220]:
+                - generic [ref=f13e221]: 
+                - text: Main Gate
+              - generic [ref=f13e222]:
+                - generic [ref=f13e223]:
+                  - generic [ref=f13e224]: 
+                  - text: 2026-11-27
+                - generic [ref=f13e225]:
+                  - text: Details
+                  - generic [ref=f13e226]: 
+            - link "View Black Umbrella":
+              - /url: /item/14
+        - generic [ref=f13e228]:
+          - generic [ref=f13e229]:
+            - img "Wireless Earphones" [ref=f13e230]
+            - generic [ref=f13e232]:
+              - generic [ref=f13e233]: 
+              - text: Found
+          - generic [ref=f13e234]:
+            - heading "Wireless Earphones" [level=5] [ref=f13e235]
+            - paragraph [ref=f13e236]: White wireless earbuds in a charging case.
+            - generic [ref=f13e237]:
+              - generic [ref=f13e238]:
+                - generic [ref=f13e239]: 
+                - text: Electronics
+              - generic [ref=f13e240]:
+                - generic [ref=f13e241]: 
+                - text: Gymnasium
+              - generic [ref=f13e242]:
+                - generic [ref=f13e243]:
+                  - generic [ref=f13e244]: 
+                  - text: 2026-12-05
+                - generic [ref=f13e245]:
+                  - text: Details
+                  - generic [ref=f13e246]: 
+            - link "View Wireless Earphones":
+              - /url: /item/12
+      - generic [ref=f13e247]:
+        - generic [ref=f13e248]:
+          - heading "How CampusFind Works" [level=2] [ref=f13e249]
+          - paragraph [ref=f13e250]: Four simple steps from reporting to safe recovery
+        - generic [ref=f13e251]:
+          - generic [ref=f13e253]:
+            - generic [ref=f13e254]: 
+            - generic [ref=f13e256]: Step 1
+            - heading "Register" [level=6] [ref=f13e257]
+            - paragraph [ref=f13e258]: Sign up with your name, student ID and email.
+          - generic [ref=f13e260]:
+            - generic [ref=f13e261]: 
+            - generic [ref=f13e263]: Step 2
+            - heading "Report" [level=6] [ref=f13e264]
+            - paragraph [ref=f13e265]: Post a lost or found item with a photo and location.
+          - generic [ref=f13e267]:
+            - generic [ref=f13e268]: 
+            - generic [ref=f13e270]: Step 3
+            - heading "Smart Match" [level=6] [ref=f13e271]
+            - paragraph [ref=f13e272]: The system suggests similar items automatically.
+          - generic [ref=f13e274]:
+            - generic [ref=f13e275]: 
+            - generic [ref=f13e277]: Step 4
+            - heading "Claim" [level=6] [ref=f13e278]
+            - paragraph [ref=f13e279]: Prove ownership; the admin approves and returns it.
+  - contentinfo [ref=f13e280]:
+    - generic [ref=f13e281]:
+      - generic [ref=f13e282]:
+        - strong [ref=f13e283]: CampusFind
+        - text: — Smart Campus Lost & Found Management System
+      - generic [ref=f13e284]:
+        - text: BUBT · Dept. of CSE · Software Development Project IV · Group 11 ·
+        - link "About" [ref=f13e285] [cursor=pointer]:
+          - /url: /about

@@ -1,0 +1,506 @@
+- generic [active] [ref=f4e1]:
+  - navigation [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "CampusFind logo Campus Find" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - img "CampusFind logo" [ref=f4e5]
+        - text: Campus
+        - generic [ref=f4e6]: Find
+      - generic [ref=f4e7]:
+        - list [ref=f4e8]:
+          - listitem [ref=f4e9]:
+            - link "Home" [ref=f4e10] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f4e11]:
+            - link "Browse Items" [ref=f4e12] [cursor=pointer]:
+              - /url: /items
+          - listitem [ref=f4e13]:
+            - link "Report Lost" [ref=f4e14] [cursor=pointer]:
+              - /url: /report/lost
+          - listitem [ref=f4e15]:
+            - link "Report Found" [ref=f4e16] [cursor=pointer]:
+              - /url: /report/found
+          - listitem [ref=f4e17]:
+            - link "About" [ref=f4e18] [cursor=pointer]:
+              - /url: /about
+        - list [ref=f4e19]:
+          - listitem [ref=f4e20]:
+            - link " Admin" [ref=f4e21] [cursor=pointer]:
+              - /url: /admin
+              - generic [ref=f4e22]: 
+              - text: Admin
+          - listitem [ref=f4e23]:
+            - link " My Reports" [ref=f4e24] [cursor=pointer]:
+              - /url: /my-reports
+              - generic [ref=f4e25]: 
+              - text: My Reports
+          - listitem [ref=f4e26]:
+            - button " CampusFind" [ref=f4e27] [cursor=pointer]:
+              - generic [ref=f4e28]: 
+              - text: CampusFind
+            - text: 
+  - main [ref=f4e29]:
+    - alert [ref=f4e31]:
+      - text: Welcome back, CampusFind Admin!
+      - button "Close" [ref=f4e32] [cursor=pointer]
+    - generic [ref=f4e34]:
+      - heading " Admin Dashboard" [level=1] [ref=f4e35]:
+        - generic [ref=f4e36]: 
+        - text: Admin Dashboard
+      - paragraph [ref=f4e37]: Review ownership claims, manage reports and see system statistics.
+    - generic [ref=f4e38]:
+      - generic [ref=f4e39]:
+        - generic [ref=f4e41]:
+          - generic [ref=f4e42]:
+            - generic [ref=f4e43]: "16"
+            - generic [ref=f4e44]: Total Reports
+          - generic [ref=f4e45]: 
+        - generic [ref=f4e47]:
+          - generic [ref=f4e48]:
+            - generic [ref=f4e49]: "7"
+            - generic [ref=f4e50]: Lost Items
+          - generic [ref=f4e51]: 
+        - generic [ref=f4e53]:
+          - generic [ref=f4e54]:
+            - generic [ref=f4e55]: "9"
+            - generic [ref=f4e56]: Found Items
+          - generic [ref=f4e57]: 
+        - generic [ref=f4e59]:
+          - generic [ref=f4e60]:
+            - generic [ref=f4e61]: "1"
+            - generic [ref=f4e62]: Returned
+          - generic [ref=f4e63]: 
+        - generic [ref=f4e65]:
+          - generic [ref=f4e66]:
+            - generic [ref=f4e67]: "3"
+            - generic [ref=f4e68]: Students
+          - generic [ref=f4e69]: 
+        - generic [ref=f4e71]:
+          - generic [ref=f4e72]:
+            - generic [ref=f4e73]: "2"
+            - generic [ref=f4e74]: Pending Claims
+          - generic [ref=f4e75]: 
+      - generic [ref=f4e76]:
+        - generic [ref=f4e78]:
+          - heading " Ownership Claims" [level=2] [ref=f4e80]:
+            - generic [ref=f4e81]: 
+            - text: Ownership Claims
+          - table [ref=f4e83]:
+            - rowgroup [ref=f4e84]:
+              - row [ref=f4e85]:
+                - columnheader "Item" [ref=f4e86]
+                - columnheader "Claimed by" [ref=f4e87]
+                - columnheader "Explanation" [ref=f4e88]
+                - columnheader "Status" [ref=f4e89]
+                - columnheader "Action" [ref=f4e90]
+            - rowgroup [ref=f4e91]:
+              - row [ref=f4e92]:
+                - cell [ref=f4e93]:
+                  - link "Black Mobile Phone" [ref=f4e94] [cursor=pointer]:
+                    - /url: /item/4
+                - cell "Nusrat Jahan 21224103102" [ref=f4e95]: Nusrat Jahan21224103102
+                - cell "This is my Samsung phone. The lock screen wallpaper is a picture of a cat and the screen protector is cracked on the top-left corner." [ref=f4e96]
+                - cell "Pending" [ref=f4e97]
+                - cell [ref=f4e99]:
+                  - generic [ref=f4e100]:
+                    - button "" [ref=f4e102] [cursor=pointer]
+                    - button "" [ref=f4e105] [cursor=pointer]
+              - row [ref=f4e107]:
+                - cell [ref=f4e108]:
+                  - link "Student ID Card with blue lanyard" [ref=f4e109] [cursor=pointer]:
+                    - /url: /item/2
+                - cell "Demo Student 21224103999" [ref=f4e110]: Demo Student21224103999
+                - cell "This is my ID card. My name 'Demo Student' and student ID 21224103999 are printed on it. I lost it in the library on the same day." [ref=f4e111]
+                - cell "Pending" [ref=f4e112]
+                - cell [ref=f4e114]:
+                  - generic [ref=f4e115]:
+                    - button "" [ref=f4e117] [cursor=pointer]
+                    - button "" [ref=f4e120] [cursor=pointer]
+              - row [ref=f4e122]:
+                - cell [ref=f4e123]:
+                  - link "Black Umbrella" [ref=f4e124] [cursor=pointer]:
+                    - /url: /item/14
+                - cell "Demo Student 21224103999" [ref=f4e125]: Demo Student21224103999
+                - cell "It is my umbrella, it has a wooden handle." [ref=f4e126]
+                - cell "Approved" [ref=f4e127]
+                - cell "Reviewed" [ref=f4e129]
+              - row [ref=f4e130]:
+                - cell [ref=f4e131]:
+                  - link "Water Bottle" [ref=f4e132] [cursor=pointer]:
+                    - /url: /item/15
+                - cell "Nusrat Jahan 21224103102" [ref=f4e133]: Nusrat Jahan21224103102
+                - cell "My blue bottle has a BUBT sticker and a small dent at the bottom." [ref=f4e134]
+                - cell "Approved" [ref=f4e135]
+                - cell "Reviewed" [ref=f4e137]
+        - generic [ref=f4e139]:
+          - heading " Reports by Category" [level=2] [ref=f4e140]:
+            - generic [ref=f4e141]: 
+            - text: Reports by Category
+          - generic [ref=f4e142]:
+            - generic [ref=f4e143]:
+              - generic [ref=f4e144]: Electronics
+              - strong [ref=f4e145]: "5"
+            - progressbar "Electronics" [ref=f4e146]
+          - generic [ref=f4e148]:
+            - generic [ref=f4e149]:
+              - generic [ref=f4e150]: Books & Stationery
+              - strong [ref=f4e151]: "3"
+            - progressbar "Books & Stationery" [ref=f4e152]
+          - generic [ref=f4e154]:
+            - generic [ref=f4e155]:
+              - generic [ref=f4e156]: Wallets & Purses
+              - strong [ref=f4e157]: "2"
+            - progressbar "Wallets & Purses" [ref=f4e158]
+          - generic [ref=f4e160]:
+            - generic [ref=f4e161]:
+              - generic [ref=f4e162]: ID Cards & Documents
+              - strong [ref=f4e163]: "2"
+            - progressbar "ID Cards & Documents" [ref=f4e164]
+          - generic [ref=f4e166]:
+            - generic [ref=f4e167]:
+              - generic [ref=f4e168]: Others
+              - strong [ref=f4e169]: "1"
+            - progressbar "Others" [ref=f4e170]
+          - generic [ref=f4e172]:
+            - generic [ref=f4e173]:
+              - generic [ref=f4e174]: Keys
+              - strong [ref=f4e175]: "1"
+            - progressbar "Keys" [ref=f4e176]
+          - generic [ref=f4e178]:
+            - generic [ref=f4e179]:
+              - generic [ref=f4e180]: Bags
+              - strong [ref=f4e181]: "1"
+            - progressbar "Bags" [ref=f4e182]
+          - generic [ref=f4e184]:
+            - generic [ref=f4e185]:
+              - generic [ref=f4e186]: Accessories
+              - strong [ref=f4e187]: "1"
+            - progressbar "Accessories" [ref=f4e188]
+      - generic [ref=f4e190]:
+        - generic [ref=f4e191]:
+          - heading " All Reported Items" [level=2] [ref=f4e192]:
+            - generic [ref=f4e193]: 
+            - text: All Reported Items
+          - searchbox "Quick filter..." [ref=f4e194]
+        - table [ref=f4e196]:
+          - rowgroup [ref=f4e197]:
+            - row [ref=f4e198]:
+              - columnheader "#" [ref=f4e199]
+              - columnheader "Item" [ref=f4e200]
+              - columnheader "Type" [ref=f4e201]
+              - columnheader "Status" [ref=f4e202]
+              - columnheader "Location" [ref=f4e203]
+              - columnheader "Reporter" [ref=f4e204]
+              - columnheader "Actions" [ref=f4e205]
+          - rowgroup [ref=f4e206]:
+            - row [ref=f4e207]:
+              - cell "16" [ref=f4e208]
+              - cell [ref=f4e209]:
+                - link "USB Flash Drive" [ref=f4e210] [cursor=pointer]:
+                  - /url: /item/16
+              - cell " Found" [ref=f4e212]:
+                - generic [ref=f4e213]:
+                  - generic [ref=f4e214]: 
+                  - text: Found
+              - cell " Open" [ref=f4e215]:
+                - generic [ref=f4e216]:
+                  - generic [ref=f4e217]: 
+                  - text: Open
+              - cell "Computer Lab 1" [ref=f4e218]
+              - cell "Demo Student" [ref=f4e219]
+              - cell [ref=f4e220]:
+                - generic [ref=f4e221]:
+                  - button "" [ref=f4e223] [cursor=pointer]
+                  - button "" [ref=f4e226] [cursor=pointer]
+            - row [ref=f4e228]:
+              - cell "15" [ref=f4e229]
+              - cell [ref=f4e230]:
+                - link "Water Bottle" [ref=f4e231] [cursor=pointer]:
+                  - /url: /item/15
+              - cell " Found" [ref=f4e233]:
+                - generic [ref=f4e234]:
+                  - generic [ref=f4e235]: 
+                  - text: Found
+              - cell " Claimed" [ref=f4e236]:
+                - generic [ref=f4e237]:
+                  - generic [ref=f4e238]: 
+                  - text: Claimed
+              - cell "Playground" [ref=f4e239]
+              - cell "Rahim Uddin" [ref=f4e240]
+              - cell [ref=f4e241]:
+                - generic [ref=f4e242]:
+                  - button "" [ref=f4e244] [cursor=pointer]
+                  - button "" [ref=f4e247] [cursor=pointer]
+            - row [ref=f4e249]:
+              - cell "14" [ref=f4e250]
+              - cell [ref=f4e251]:
+                - link "Black Umbrella" [ref=f4e252] [cursor=pointer]:
+                  - /url: /item/14
+              - cell " Found" [ref=f4e254]:
+                - generic [ref=f4e255]:
+                  - generic [ref=f4e256]: 
+                  - text: Found
+              - cell " Returned" [ref=f4e257]:
+                - generic [ref=f4e258]:
+                  - generic [ref=f4e259]: 
+                  - text: Returned
+              - cell "Main Gate" [ref=f4e260]
+              - cell "Nusrat Jahan" [ref=f4e261]
+              - cell [ref=f4e262]:
+                - button "" [ref=f4e265] [cursor=pointer]
+            - row [ref=f4e267]:
+              - cell "13" [ref=f4e268]
+              - cell [ref=f4e269]:
+                - link "White Earphones" [ref=f4e270] [cursor=pointer]:
+                  - /url: /item/13
+              - cell " Lost" [ref=f4e272]:
+                - generic [ref=f4e273]:
+                  - generic [ref=f4e274]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e275]:
+                - generic [ref=f4e276]:
+                  - generic [ref=f4e277]: 
+                  - text: Open
+              - cell "Gymnasium" [ref=f4e278]
+              - cell "Demo Student" [ref=f4e279]
+              - cell [ref=f4e280]:
+                - generic [ref=f4e281]:
+                  - button "" [ref=f4e283] [cursor=pointer]
+                  - button "" [ref=f4e286] [cursor=pointer]
+            - row [ref=f4e288]:
+              - cell "12" [ref=f4e289]
+              - cell [ref=f4e290]:
+                - link "Wireless Earphones" [ref=f4e291] [cursor=pointer]:
+                  - /url: /item/12
+              - cell " Found" [ref=f4e293]:
+                - generic [ref=f4e294]:
+                  - generic [ref=f4e295]: 
+                  - text: Found
+              - cell " Open" [ref=f4e296]:
+                - generic [ref=f4e297]:
+                  - generic [ref=f4e298]: 
+                  - text: Open
+              - cell "Gymnasium" [ref=f4e299]
+              - cell "Rahim Uddin" [ref=f4e300]
+              - cell [ref=f4e301]:
+                - generic [ref=f4e302]:
+                  - button "" [ref=f4e304] [cursor=pointer]
+                  - button "" [ref=f4e307] [cursor=pointer]
+            - row [ref=f4e309]:
+              - cell "11" [ref=f4e310]
+              - cell [ref=f4e311]:
+                - link "Green Notebook" [ref=f4e312] [cursor=pointer]:
+                  - /url: /item/11
+              - cell " Lost" [ref=f4e314]:
+                - generic [ref=f4e315]:
+                  - generic [ref=f4e316]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e317]:
+                - generic [ref=f4e318]:
+                  - generic [ref=f4e319]: 
+                  - text: Open
+              - cell "Computer Lab 3" [ref=f4e320]
+              - cell "Nusrat Jahan" [ref=f4e321]
+              - cell [ref=f4e322]:
+                - generic [ref=f4e323]:
+                  - button "" [ref=f4e325] [cursor=pointer]
+                  - button "" [ref=f4e328] [cursor=pointer]
+            - row [ref=f4e330]:
+              - cell "10" [ref=f4e331]
+              - cell [ref=f4e332]:
+                - link "Scientific Calculator" [ref=f4e333] [cursor=pointer]:
+                  - /url: /item/10
+              - cell " Lost" [ref=f4e335]:
+                - generic [ref=f4e336]:
+                  - generic [ref=f4e337]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e338]:
+                - generic [ref=f4e339]:
+                  - generic [ref=f4e340]: 
+                  - text: Open
+              - cell "Room 405" [ref=f4e341]
+              - cell "Rahim Uddin" [ref=f4e342]
+              - cell [ref=f4e343]:
+                - generic [ref=f4e344]:
+                  - button "" [ref=f4e346] [cursor=pointer]
+                  - button "" [ref=f4e349] [cursor=pointer]
+            - row [ref=f4e351]:
+              - cell "9" [ref=f4e352]
+              - cell [ref=f4e353]:
+                - link "Casio Scientific Calculator" [ref=f4e354] [cursor=pointer]:
+                  - /url: /item/9
+              - cell " Found" [ref=f4e356]:
+                - generic [ref=f4e357]:
+                  - generic [ref=f4e358]: 
+                  - text: Found
+              - cell " Open" [ref=f4e359]:
+                - generic [ref=f4e360]:
+                  - generic [ref=f4e361]: 
+                  - text: Open
+              - cell "Exam Hall, Room 405" [ref=f4e362]
+              - cell "Demo Student" [ref=f4e363]
+              - cell [ref=f4e364]:
+                - generic [ref=f4e365]:
+                  - button "" [ref=f4e367] [cursor=pointer]
+                  - button "" [ref=f4e370] [cursor=pointer]
+            - row [ref=f4e372]:
+              - cell "8" [ref=f4e373]
+              - cell [ref=f4e374]:
+                - link "Blue Backpack" [ref=f4e375] [cursor=pointer]:
+                  - /url: /item/8
+              - cell " Lost" [ref=f4e377]:
+                - generic [ref=f4e378]:
+                  - generic [ref=f4e379]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e380]:
+                - generic [ref=f4e381]:
+                  - generic [ref=f4e382]: 
+                  - text: Open
+              - cell "Academic Building 2, Room 305" [ref=f4e383]
+              - cell "Nusrat Jahan" [ref=f4e384]
+              - cell [ref=f4e385]:
+                - generic [ref=f4e386]:
+                  - button "" [ref=f4e388] [cursor=pointer]
+                  - button "" [ref=f4e391] [cursor=pointer]
+            - row [ref=f4e393]:
+              - cell "7" [ref=f4e394]
+              - cell [ref=f4e395]:
+                - link "Bunch of Keys" [ref=f4e396] [cursor=pointer]:
+                  - /url: /item/7
+              - cell " Found" [ref=f4e398]:
+                - generic [ref=f4e399]:
+                  - generic [ref=f4e400]: 
+                  - text: Found
+              - cell " Open" [ref=f4e401]:
+                - generic [ref=f4e402]:
+                  - generic [ref=f4e403]: 
+                  - text: Open
+              - cell "Parking Area" [ref=f4e404]
+              - cell "Rahim Uddin" [ref=f4e405]
+              - cell [ref=f4e406]:
+                - generic [ref=f4e407]:
+                  - button "" [ref=f4e409] [cursor=pointer]
+                  - button "" [ref=f4e412] [cursor=pointer]
+            - row [ref=f4e414]:
+              - cell "6" [ref=f4e415]
+              - cell [ref=f4e416]:
+                - link "Leather Wallet" [ref=f4e417] [cursor=pointer]:
+                  - /url: /item/6
+              - cell " Found" [ref=f4e419]:
+                - generic [ref=f4e420]:
+                  - generic [ref=f4e421]: 
+                  - text: Found
+              - cell " Open" [ref=f4e422]:
+                - generic [ref=f4e423]:
+                  - generic [ref=f4e424]: 
+                  - text: Open
+              - cell "Auditorium, Row F" [ref=f4e425]
+              - cell "Nusrat Jahan" [ref=f4e426]
+              - cell [ref=f4e427]:
+                - generic [ref=f4e428]:
+                  - button "" [ref=f4e430] [cursor=pointer]
+                  - button "" [ref=f4e433] [cursor=pointer]
+            - row [ref=f4e435]:
+              - cell "5" [ref=f4e436]
+              - cell [ref=f4e437]:
+                - link "Brown Leather Wallet" [ref=f4e438] [cursor=pointer]:
+                  - /url: /item/5
+              - cell " Lost" [ref=f4e440]:
+                - generic [ref=f4e441]:
+                  - generic [ref=f4e442]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e443]:
+                - generic [ref=f4e444]:
+                  - generic [ref=f4e445]: 
+                  - text: Open
+              - cell "Auditorium" [ref=f4e446]
+              - cell "Demo Student" [ref=f4e447]
+              - cell [ref=f4e448]:
+                - generic [ref=f4e449]:
+                  - button "" [ref=f4e451] [cursor=pointer]
+                  - button "" [ref=f4e454] [cursor=pointer]
+            - row [ref=f4e456]:
+              - cell "4" [ref=f4e457]
+              - cell [ref=f4e458]:
+                - link "Black Mobile Phone" [ref=f4e459] [cursor=pointer]:
+                  - /url: /item/4
+              - cell " Found" [ref=f4e461]:
+                - generic [ref=f4e462]:
+                  - generic [ref=f4e463]: 
+                  - text: Found
+              - cell " Open" [ref=f4e464]:
+                - generic [ref=f4e465]:
+                  - generic [ref=f4e466]: 
+                  - text: Open
+              - cell "Cafeteria" [ref=f4e467]
+              - cell "Rahim Uddin" [ref=f4e468]
+              - cell [ref=f4e469]:
+                - generic [ref=f4e470]:
+                  - button "" [ref=f4e472] [cursor=pointer]
+                  - button "" [ref=f4e475] [cursor=pointer]
+            - row [ref=f4e477]:
+              - cell "3" [ref=f4e478]
+              - cell [ref=f4e479]:
+                - link "Samsung Mobile Phone" [ref=f4e480] [cursor=pointer]:
+                  - /url: /item/3
+              - cell " Lost" [ref=f4e482]:
+                - generic [ref=f4e483]:
+                  - generic [ref=f4e484]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e485]:
+                - generic [ref=f4e486]:
+                  - generic [ref=f4e487]: 
+                  - text: Open
+              - cell "Cafeteria" [ref=f4e488]
+              - cell "Nusrat Jahan" [ref=f4e489]
+              - cell [ref=f4e490]:
+                - generic [ref=f4e491]:
+                  - button "" [ref=f4e493] [cursor=pointer]
+                  - button "" [ref=f4e496] [cursor=pointer]
+            - row [ref=f4e498]:
+              - cell "2" [ref=f4e499]
+              - cell [ref=f4e500]:
+                - link "Student ID Card with blue lanyard" [ref=f4e501] [cursor=pointer]:
+                  - /url: /item/2
+              - cell " Found" [ref=f4e503]:
+                - generic [ref=f4e504]:
+                  - generic [ref=f4e505]: 
+                  - text: Found
+              - cell " Open" [ref=f4e506]:
+                - generic [ref=f4e507]:
+                  - generic [ref=f4e508]: 
+                  - text: Open
+              - cell "Central Library, 2nd Floor" [ref=f4e509]
+              - cell "Rahim Uddin" [ref=f4e510]
+              - cell [ref=f4e511]:
+                - generic [ref=f4e512]:
+                  - button "" [ref=f4e514] [cursor=pointer]
+                  - button "" [ref=f4e517] [cursor=pointer]
+            - row [ref=f4e519]:
+              - cell "1" [ref=f4e520]
+              - cell [ref=f4e521]:
+                - link "Student ID Card" [ref=f4e522] [cursor=pointer]:
+                  - /url: /item/1
+              - cell " Lost" [ref=f4e524]:
+                - generic [ref=f4e525]:
+                  - generic [ref=f4e526]: 
+                  - text: Lost
+              - cell " Open" [ref=f4e527]:
+                - generic [ref=f4e528]:
+                  - generic [ref=f4e529]: 
+                  - text: Open
+              - cell "Central Library" [ref=f4e530]
+              - cell "Demo Student" [ref=f4e531]
+              - cell [ref=f4e532]:
+                - generic [ref=f4e533]:
+                  - button "" [ref=f4e535] [cursor=pointer]
+                  - button "" [ref=f4e538] [cursor=pointer]
+  - contentinfo [ref=f4e540]:
+    - generic [ref=f4e541]:
+      - generic [ref=f4e542]:
+        - strong [ref=f4e543]: CampusFind
+        - text: — Smart Campus Lost & Found Management System
+      - generic [ref=f4e544]:
+        - text: BUBT · Dept. of CSE · Software Development Project IV · Group 11 ·
+        - link "About" [ref=f4e545] [cursor=pointer]:
+          - /url: /about

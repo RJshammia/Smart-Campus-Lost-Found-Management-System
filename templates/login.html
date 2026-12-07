@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="box auth-box">
+        <div class="text-center mb-4">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CampusFind logo" width="56" height="56">
+            <h1 class="h3 fw-bold text-navy mt-2 mb-1">Welcome Back</h1>
+            <p class="text-muted small mb-0">Log in to report and claim items</p>
+        </div>
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-envelope text-muted"></i></span>
+                    <input type="email" class="form-control" id="email" name="email" required autofocus
+                           autocomplete="email" placeholder="you@campusfind.test"
+                           value="{{ request.form.get('email', '') }}">
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-lock text-muted"></i></span>
+                    <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="btn btn-navy w-100 py-2 fw-semibold" type="submit"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+        </form>
+        <p class="text-center mt-3 mb-0 small">Don't have an account? <a href="{{ url_for('register') }}" class="fw-semibold">Register here</a></p>
+        <div class="alert alert-light border small mt-4 mb-0">
+            <div class="fw-semibold text-navy mb-1"><i class="bi bi-key"></i> Demo Accounts</div>
+            <div><strong>Admin:</strong> <code>admin@campusfind.test</code> / <code>Admin123!</code></div>
+            <div><strong>Student:</strong> <code>student@campusfind.test</code> / <code>Student123!</code></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

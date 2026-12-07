@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_macros.html" import image_url, type_badge, status_badge, claim_badge %}
+{% block title %}My Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-folder2-open"></i> My Reports</h1>
+        <p>Manage the items you reported and follow your ownership claims.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="section-title h5 mb-0">My Lost &amp; Found Reports ({{ reports|length }})</h2>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('report_item', item_type='lost') }}" class="btn btn-danger btn-sm"><i class="bi bi-plus-circle"></i> Report Lost</a>
+            <a href="{{ url_for('report_item', item_type='found') }}" class="btn btn-success btn-sm"><i class="bi bi-plus-circle"></i> Report Found</a>
+        </div>
+    </div>
+
+    <div class="box p-0 mb-5 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Item</th><th>Type</th><th>Status</th><th class="d-none d-md-table-cell">Date</th><th>Matches</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                {% for r in reports %}
+                    {% set item = r.item %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="d-flex align-items-center gap-2 text-decoration-none">
+                                <img src="{{ image_url(item) }}" alt="{{ item.name }}" class="table-thumb">
+                                <span class="fw-semibold">{{ item.name }}</span>
+                            </a>
+                        </td>
+                        <td>{{ type_badge(item) }}</td>
+                        <td>{{ status_badge(item.status) }}</td>
+                        <td class="d-none d-md-table-cell small text-muted">{{ item.date }}</td>
+                        <td>
+                            {% if r.match_count %}
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="badge rounded-pill bg-warning text-dark text-decoration-none">
+                                <i class="bi bi-lightning-charge-fill"></i> {{ r.match_count }}
+                            </a>
+                            {% else %}<span class="text-muted small">&ndash;</span>{% endif %}
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ url_for('edit_item', item_id=item.id) }}" class="btn btn-sm btn-outline-primary" title="Edit" aria-label="Edit {{ item.name }}"><i class="bi bi-pencil"></i></a>
+                                {% if item.status != 'returned' %}
+                                <form method="post" action="{{ url_for('mark_returned', item_id=item.id) }}" data-confirm="Mark this item as returned?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="btn btn-sm btn-outline-success" type="submit" title="Mark as returned" aria-label="Mark {{ item.name }} as returned"><i class="bi bi-house-check"></i></button>
+                                </form>
+                                {% endif %}
+                                <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" data-confirm="Delete this report permanently?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete" aria-label="Delete {{ item.name }}"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-folder-x display-6 d-block mb-2"></i>
+                            You have not reported any items yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="section-title h5 mb-3">My Ownership Claims ({{ my_claims|length }})</h2>
+    <div class="box p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light"><tr><th>Item</th><th>My Explanation</th><th>Status</th><th class="d-none d-md-table-cell">Submitted</th></tr></thead>
+                <tbody>
+                {% for c in my_claims %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('item_detail', item_id=c.item_id) }}" class="d-flex align-items-center gap-2 fw-semibold text-decoration-none">
+                                <img src="{{ url_for('static', filename=c.item_image or 'images/no-image.svg') }}" alt="{{ c.item_name }}" class="table-thumb">
+                                <span>{{ c.item_name }}</span>
+                            </a>
+                        </td>
+                        <td class="small text-muted" style="max-width:380px">{{ c.explanation }}</td>
+                        <td>{{ claim_badge(c.status) }}</td>
+                        <td class="d-none d-md-table-cell small text-muted">{{ c.created_at[:10] }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-5">
+                            <i class="bi bi-patch-check display-6 d-block mb-2"></i>
+                            You have not claimed any items. <a href="{{ url_for('browse_items', type='found') }}">Browse found items</a>.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% if my_claims %}
+    <p class="small text-muted mt-2"><i class="bi bi-info-circle"></i> When a claim is approved, collect your item from the CampusFind desk (Admin office) with your student ID.</p>
+    {% endif %}
+</div>
+{% endblock %}

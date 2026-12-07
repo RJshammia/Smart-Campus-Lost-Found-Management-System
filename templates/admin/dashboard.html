@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% from "_macros.html" import image_url, type_badge, status_badge, claim_badge %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1><i class="bi bi-speedometer2"></i> Admin Dashboard</h1>
+            <p>Review ownership claims, manage reports and see system statistics.</p>
+        </div>
+        <a href="{{ url_for('browse_items') }}" class="btn btn-light btn-sm fw-semibold text-navy">
+            <i class="bi bi-grid"></i> View Public Catalog
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    {# ---------- Statistics ---------- #}
+    <div class="row g-3 mb-4">
+        {% set cards = [
+            ('Total Reports', stats.total, 'bi-collection', ''),
+            ('Lost Items', stats.lost, 'bi-exclamation-circle', 'red'),
+            ('Found Items', stats.found, 'bi-check-circle', 'green'),
+            ('Returned', stats.returned, 'bi-house-check', 'green'),
+            ('Students', stats.users, 'bi-people', ''),
+            ('Pending Claims', stats.pending, 'bi-hourglass-split', 'yellow'),
+        ] %}
+        {% for label, value, icon, color in cards %}
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="box admin-stat {{ color }} p-3 d-flex justify-content-between align-items-center h-100">
+                <div><div class="h3 fw-bold mb-0 text-navy">{{ value }}</div><div class="small text-muted">{{ label }}</div></div>
+                <i class="bi {{ icon }} stat-icon"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-4 mb-4">
+        {# ---------- Claims ---------- #}
+        <div class="col-lg-8">
+            <div class="box p-0 h-100 overflow-hidden">
+                <div class="p-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 class="h5 fw-bold text-navy mb-0"><i class="bi bi-patch-question"></i> Ownership Claims</h2>
+                        {% if stats.pending %}
+                        <span class="badge rounded-pill bg-warning text-dark">{{ stats.pending }} pending</span>
+                        {% endif %}
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Filter claims">
+                        <button type="button" class="btn btn-outline-secondary active" data-claim-filter="all">All</button>
+                        <button type="button" class="btn btn-outline-secondary" data-claim-filter="pending">Pending</button>
+                        <button type="button" class="btn btn-outline-secondary" data-claim-filter="approved">Approved</button>
+                        <button type="button" class="btn btn-outline-secondary" data-claim-filter="rejected">Rejected</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="claimsTable">
+                        <thead class="table-light"><tr><th>Item</th><th>Claimed by</th><th>Explanation</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                        <tbody>
+                        {% for c in claims %}
+                            <tr data-claim-status="{{ c.status }}">
+                                <td><a href="{{ url_for('item_detail', item_id=c.item_id) }}" class="fw-semibold text-decoration-none">{{ c.item_name }}</a></td>
+                                <td class="small">
+                                    <div class="fw-semibold">{{ c.claimant_name }}</div>
+                                    <div class="text-muted">{{ c.claimant_sid }}</div>
+                                </td>
+                                <td class="small text-muted" style="max-width:280px">{{ c.explanation }}</td>
+                                <td>{{ claim_badge(c.status) }}</td>
+                                <td class="text-end">
+                                    {% if c.status == 'pending' %}
+                                    <div class="d-inline-flex gap-1">
+                                        <form method="post" action="{{ url_for('review_claim', claim_id=c.id, action='approve') }}" data-confirm="Approve this claim? Other pending claims for this item will be rejected.">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button class="btn btn-sm btn-success" type="submit" title="Approve" aria-label="Approve claim for {{ c.item_name }}"><i class="bi bi-check-lg"></i></button>
+                                        </form>
+                                        <form method="post" action="{{ url_for('review_claim', claim_id=c.id, action='reject') }}" data-confirm="Reject this claim?">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit" title="Reject" aria-label="Reject claim for {{ c.item_name }}"><i class="bi bi-x-lg"></i></button>
+                                        </form>
+                                    </div>
+                                    {% else %}<span class="small text-muted">Reviewed</span>{% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="text-center text-muted py-4">No claims yet.</td></tr>
+                        {% endfor %}
+                            <tr id="claimsNoMatch" style="display:none">
+                                <td colspan="5" class="text-center text-muted py-4">No claims match this filter.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {# ---------- Category statistics ---------- #}
+        <div class="col-lg-4">
+            <div class="box h-100">
+                <h2 class="h5 fw-bold text-navy mb-3"><i class="bi bi-bar-chart"></i> Reports by Category</h2>
+                {% for row in by_category %}
+                {% set pct = (row.total / stats.total * 100) | round(0) | int if stats.total else 0 %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>{{ row.category }}</span>
+                        <span class="text-muted"><strong class="text-navy">{{ row.total }}</strong> ({{ pct }}%)</span>
+                    </div>
+                    <div class="progress rounded-pill" style="height:8px" role="progressbar" aria-label="{{ row.category }}" aria-valuenow="{{ row.total }}" aria-valuemin="0" aria-valuemax="{{ stats.total }}">
+                        <div class="progress-bar bg-navy rounded-pill" style="width: {{ pct }}%"></div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="small text-muted">No data yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {# ---------- All items ---------- #}
+    <div class="box p-0 overflow-hidden">
+        <div class="p-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h5 fw-bold text-navy mb-0"><i class="bi bi-list-ul"></i> All Reported Items ({{ items|length }})</h2>
+            <div class="input-group input-group-sm" style="max-width:280px">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input type="search" id="tableSearch" class="form-control" placeholder="Quick filter..." aria-label="Quick filter reported items">
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="itemsTable">
+                <thead class="table-light"><tr><th>#</th><th>Item</th><th>Type</th><th>Status</th><th class="d-none d-md-table-cell">Location</th><th class="d-none d-md-table-cell">Reporter</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                {% for item in items %}
+                    <tr data-item-row>
+                        <td class="small text-muted">{{ item.id }}</td>
+                        <td>
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="d-flex align-items-center gap-2 text-decoration-none">
+                                <img src="{{ image_url(item) }}" alt="{{ item.name }}" class="table-thumb">
+                                <span class="fw-semibold">{{ item.name }}</span>
+                            </a>
+                        </td>
+                        <td>{{ type_badge(item) }}</td>
+                        <td>{{ status_badge(item.status) }}</td>
+                        <td class="d-none d-md-table-cell small">{{ item.location }}</td>
+                        <td class="d-none d-md-table-cell small">{{ item.reporter_name }}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                {% if item.status != 'returned' %}
+                                <form method="post" action="{{ url_for('mark_returned', item_id=item.id) }}" data-confirm="Mark '{{ item.name }}' as returned?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="from_admin" value="1">
+                                    <button class="btn btn-sm btn-outline-success" type="submit" title="Mark as returned" aria-label="Mark {{ item.name }} as returned"><i class="bi bi-house-check"></i></button>
+                                </form>
+                                {% endif %}
+                                <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" data-confirm="Delete '{{ item.name }}' permanently?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="from_admin" value="1">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete" aria-label="Delete {{ item.name }}"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">No items reported.</td></tr>
+                {% endfor %}
+                    <tr id="tableNoMatch" style="display:none">
+                        <td colspan="7" class="text-center text-muted py-4">No items match your filter.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

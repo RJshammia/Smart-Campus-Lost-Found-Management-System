@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit Report{% else %}Report {{ item_type|capitalize }} Item{% endif %}{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        {% if editing %}
+            <h1><i class="bi bi-pencil-square"></i> Edit Report</h1>
+            <p>Update the details of your {{ item_type }} item.</p>
+        {% elif item_type == 'lost' %}
+            <h1><i class="bi bi-exclamation-circle"></i> Report a Lost Item</h1>
+            <p>Tell us what you lost. We will show you found items that look similar.</p>
+        {% else %}
+            <h1><i class="bi bi-check-circle"></i> Report a Found Item</h1>
+            <p>Thank you for helping! Describe the item you found so the owner can claim it.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="box">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <span class="badge rounded-pill {{ 'bg-danger' if item_type == 'lost' else 'bg-success' }} px-3 py-2">
+                        <i class="bi {{ 'bi-exclamation-circle' if item_type == 'lost' else 'bi-check-circle' }}"></i>
+                        {{ 'Lost Item Report' if item_type == 'lost' else 'Found Item Report' }}
+                    </span>
+                    <span class="small text-muted">Fields marked * are required</span>
+                </div>
+                <form method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <label for="name" class="form-label">Item Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required minlength="2" maxlength="100"
+                                   placeholder="e.g. Student ID Card" value="{{ form.name }}">
+                        </div>
+                        <div class="col-md-5">
+                            <label for="category" class="form-label">Category *</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Choose a category</option>
+                                {% for c in categories %}
+                                <option value="{{ c }}" {% if form.category == c %}selected{% endif %}>{{ c }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="description" class="form-label">Description *</label>
+                            <textarea class="form-control" id="description" name="description" rows="4" required
+                                      minlength="10" maxlength="1000" data-max="1000"
+                                      placeholder="Colour, brand, special marks, what was inside...">{{ form.description }}</textarea>
+                            <div class="form-text text-end" id="descriptionCount"></div>
+                        </div>
+                        <div class="col-md-7">
+                            <label for="location" class="form-label">Location *</label>
+                            <input type="text" class="form-control" id="location" name="location" required minlength="2" maxlength="100"
+                                   placeholder="e.g. Central Library, Cafeteria, Room 405" value="{{ form.location }}">
+                        </div>
+                        <div class="col-md-5">
+                            <label for="date" class="form-label">Date {{ 'Lost' if item_type == 'lost' else 'Found' }} *</label>
+                            <input type="date" class="form-control" id="date" name="date" required max="{{ today }}"
+                                   value="{{ form.date or today }}">
+                        </div>
+                        <div class="col-12">
+                            <label for="image" class="form-label">Photo (optional)</label>
+                            <input type="file" class="form-control" id="image" name="image" accept=".png,.jpg,.jpeg,.gif,.webp">
+                            <div class="form-text">PNG, JPG, GIF or WEBP, maximum 3 MB.{% if editing %} Leave empty to keep the current photo.{% endif %}</div>
+                            <img id="imagePreview" class="preview-img mt-2" alt="Selected image preview">
+                            {% if editing and item.image %}
+                            <div class="mt-2">
+                                <span class="small text-muted d-block mb-1">Current photo:</span>
+                                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}" class="table-thumb" style="width:120px;height:80px">
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn {{ 'btn-danger' if item_type == 'lost' else 'btn-success' }} px-4">
+                            <i class="bi bi-send"></i> {{ 'Save Changes' if editing else 'Submit Report' }}
+                        </button>
+                        <a href="{{ url_for('item_detail', item_id=item.id) if editing else url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% from "_macros.html" import image_url, type_badge, status_badge, claim_badge %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('browse_items') }}">Browse</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ item.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="box">
+                <img src="{{ image_url(item) }}" alt="{{ item.name }}" class="detail-img mb-3">
+                <div class="d-flex flex-wrap gap-2 mb-2">{{ type_badge(item) }} {{ status_badge(item.status) }}</div>
+                <h1 class="h3 fw-bold text-navy mb-2">{{ item.name }}</h1>
+                <p class="text-secondary mb-4" style="white-space: pre-line">{{ item.description }}</p>
+
+                <div class="row g-2 small">
+                    <div class="col-sm-6">
+                        <div class="p-2 bg-light rounded-3"><i class="bi bi-tag text-navy me-1"></i> <strong>Category:</strong> {{ item.category }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-2 bg-light rounded-3"><i class="bi bi-geo-alt text-navy me-1"></i> <strong>Location:</strong> {{ item.location }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-2 bg-light rounded-3"><i class="bi bi-calendar3 text-navy me-1"></i> <strong>Date {{ item.type|capitalize }}:</strong> {{ item.date }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-2 bg-light rounded-3"><i class="bi bi-person text-navy me-1"></i> <strong>Reported by:</strong> {{ item.reporter_name }}</div>
+                    </div>
+                    {% if g.user %}
+                    <div class="col-12">
+                        <div class="p-2 bg-light rounded-3"><i class="bi bi-envelope text-navy me-1"></i> <strong>Contact:</strong> <a href="mailto:{{ item.reporter_email }}">{{ item.reporter_email }}</a></div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {# Owner / admin management buttons #}
+                {% if g.user and (g.user.id == item.user_id or g.user.role == 'admin') %}
+                <hr>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if g.user.id == item.user_id %}
+                    <a href="{{ url_for('edit_item', item_id=item.id) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+                    {% endif %}
+                    {% if item.status != 'returned' %}
+                    <form method="post" action="{{ url_for('mark_returned', item_id=item.id) }}" data-confirm="Mark this item as returned to its owner?">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-outline-success btn-sm" type="submit"><i class="bi bi-house-check"></i> Mark as Returned</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" data-confirm="Delete this report permanently?">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-outline-danger btn-sm" type="submit"><i class="bi bi-trash"></i> Delete</button>
+                    </form>
+                </div>
+                {% if g.user.id == item.user_id and pending_claims %}
+                <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle"></i> {{ pending_claims }} claim request(s) are waiting for admin review.</div>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            {# ---------- Claim box ---------- #}
+            <div class="box mb-4">
+                <h2 class="h5 fw-bold text-navy mb-2"><i class="bi bi-patch-check"></i> Claim This Item</h2>
+                {% if item.type == 'lost' %}
+                    <div class="alert alert-light border small mb-0">
+                        This is a <strong>lost</strong> item report. If you found it, please
+                        {% if g.user %}contact the reporter by email or{% endif %}
+                        <a href="{{ url_for('report_item', item_type='found') }}" class="fw-semibold">report it as found</a>.
+                    </div>
+                {% elif item.status != 'open' %}
+                    <div class="alert alert-secondary small mb-0">This item has already been marked as <strong>{{ item.status }}</strong>.</div>
+                {% elif not g.user %}
+                    <p class="small text-muted mb-3">Is this yours? Log in to submit an ownership claim.</p>
+                    <a href="{{ url_for('login', next=request.path) }}" class="btn btn-navy btn-sm px-3"><i class="bi bi-box-arrow-in-right"></i> Login to Claim</a>
+                {% elif my_claim %}
+                    <p class="small mb-2">You already submitted a claim: {{ claim_badge(my_claim.status) }}</p>
+                    <div class="p-2 bg-light rounded border small text-muted">"{{ my_claim.explanation }}"</div>
+                {% elif g.user.id == item.user_id %}
+                    <p class="small text-muted mb-0">You reported this item. Claims from other students are reviewed by the admin.</p>
+                {% elif can_claim %}
+                    <p class="small text-muted">Describe details only the real owner would know (marks, contents, lock screen, etc.).</p>
+                    <form method="post" action="{{ url_for('claim_item', item_id=item.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <textarea class="form-control mb-1" id="explanation" name="explanation" rows="4" required
+                                  minlength="20" maxlength="1000" data-max="1000"
+                                  placeholder="Explain why this item belongs to you..."></textarea>
+                        <div class="form-text text-end mb-2" id="explanationCount"></div>
+                        <button class="btn btn-success w-100" type="submit"><i class="bi bi-send"></i> Submit Claim</button>
+                    </form>
+                {% endif %}
+            </div>
+
+            {# ---------- Smart matches ---------- #}
+            <div class="box">
+                <h2 class="h5 fw-bold text-navy mb-1"><i class="bi bi-lightning-charge-fill text-warning"></i> Potential Matches</h2>
+                <p class="small text-muted mb-3">Similar <strong>{{ 'found' if item.type == 'lost' else 'lost' }}</strong> items, scored by name (50), category (30) and location (20).</p>
+                {% for m in matches %}
+                <a href="{{ url_for('item_detail', item_id=m.item.id) }}" class="match-card d-flex align-items-center gap-2 p-2 px-3 rounded-3 border mb-2 text-decoration-none text-reset">
+                    <img src="{{ image_url(m.item) }}" alt="{{ m.item.name }}" class="table-thumb" style="width:60px;height:46px">
+                    <div class="flex-grow-1 overflow-hidden">
+                        <div class="fw-semibold text-truncate">{{ m.item.name }}</div>
+                        <div class="small text-muted text-truncate"><i class="bi bi-geo-alt"></i> {{ m.item.location }} &middot; {{ m.item.date }}</div>
+                        <div class="mt-1">{% for r in m.reasons %}<span class="badge text-bg-light border match-reason me-1">{{ r }}</span>{% endfor %}</div>
+                    </div>
+                    <div class="text-end flex-shrink-0">
+                        <div class="match-score {{ 'text-success' if m.score >= 80 else 'text-navy' }}">{{ m.score }}%</div>
+                        <div class="small text-muted">match</div>
+                    </div>
+                </a>
+                {% else %}
+                <p class="small text-muted mb-0"><i class="bi bi-emoji-neutral"></i> No similar items yet. Check back later!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

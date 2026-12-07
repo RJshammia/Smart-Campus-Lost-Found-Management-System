@@ -1,0 +1,116 @@
+- generic [active] [ref=f15e1]:
+  - navigation [ref=f15e2]:
+    - generic [ref=f15e3]:
+      - link "CampusFind logo CampusFind" [ref=f15e4] [cursor=pointer]:
+        - /url: /
+        - img "CampusFind logo" [ref=f15e5]
+        - generic [ref=f15e6]: CampusFind
+      - generic [ref=f15e7]:
+        - list [ref=f15e8]:
+          - listitem [ref=f15e9]:
+            - link "Home" [ref=f15e10] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f15e11]:
+            - link "Browse Items" [ref=f15e12] [cursor=pointer]:
+              - /url: /items
+          - listitem [ref=f15e13]:
+            - link "Report Lost" [ref=f15e14] [cursor=pointer]:
+              - /url: /report/lost
+          - listitem [ref=f15e15]:
+            - link "Report Found" [ref=f15e16] [cursor=pointer]:
+              - /url: /report/found
+          - listitem [ref=f15e17]:
+            - link "About" [ref=f15e18] [cursor=pointer]:
+              - /url: /about
+        - list [ref=f15e19]:
+          - listitem [ref=f15e20]:
+            - link "Login" [ref=f15e21] [cursor=pointer]:
+              - /url: /login
+          - listitem [ref=f15e22]:
+            - link "Register" [ref=f15e23] [cursor=pointer]:
+              - /url: /register
+  - main [ref=f15e24]:
+    - generic [ref=f15e25]:
+      - navigation "breadcrumb" [ref=f15e26]:
+        - list [ref=f15e27]:
+          - listitem [ref=f15e28]:
+            - link "Home" [ref=f15e29] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f15e30]:
+            - text: /
+            - link "Browse" [ref=f15e31] [cursor=pointer]:
+              - /url: /items
+          - listitem [ref=f15e32]: / Student ID Card
+      - generic [ref=f15e33]:
+        - generic [ref=f15e35]:
+          - img "Student ID Card" [ref=f15e36]
+          - generic [ref=f15e37]:
+            - generic [ref=f15e38]:
+              - generic [ref=f15e39]: 
+              - text: Lost
+            - generic [ref=f15e40]:
+              - generic [ref=f15e41]: 
+              - text: Open
+          - heading "Student ID Card" [level=1] [ref=f15e42]
+          - paragraph [ref=f15e43]: BUBT student ID card with a blue lanyard. Name printed on the card is 'Demo Student'.
+          - generic [ref=f15e44]:
+            - generic [ref=f15e46]:
+              - generic [ref=f15e47]: 
+              - strong [ref=f15e48]: "Category:"
+              - text: ID Cards & Documents
+            - generic [ref=f15e50]:
+              - generic [ref=f15e51]: 
+              - strong [ref=f15e52]: "Location:"
+              - text: Central Library
+            - generic [ref=f15e54]:
+              - generic [ref=f15e55]: 
+              - strong [ref=f15e56]: "Date Lost:"
+              - text: 2026-12-04
+            - generic [ref=f15e58]:
+              - generic [ref=f15e59]: 
+              - strong [ref=f15e60]: "Reported by:"
+              - text: Demo Student
+        - generic [ref=f15e61]:
+          - generic [ref=f15e62]:
+            - heading " Claim This Item" [level=2] [ref=f15e63]:
+              - generic [ref=f15e64]: 
+              - text: Claim This Item
+            - generic [ref=f15e65]:
+              - text: This is a
+              - strong [ref=f15e66]: lost
+              - text: item report. If you found it, please
+              - link "report it as found" [ref=f15e67] [cursor=pointer]:
+                - /url: /report/found
+              - text: .
+          - generic [ref=f15e68]:
+            - heading " Potential Matches" [level=2] [ref=f15e69]:
+              - generic [ref=f15e70]: 
+              - text: Potential Matches
+            - paragraph [ref=f15e71]:
+              - text: Similar
+              - strong [ref=f15e72]: found
+              - text: items, scored by name (50), category (30) and location (20).
+            - link "Student ID Card with blue lanyard Student ID Card with blue lanyard  Central Library, 2nd Floor · 2026-12-05 Similar name Same category Same location 100% match" [ref=f15e73] [cursor=pointer]:
+              - /url: /item/2
+              - img "Student ID Card with blue lanyard" [ref=f15e74]
+              - generic [ref=f15e75]:
+                - generic [ref=f15e76]: Student ID Card with blue lanyard
+                - generic [ref=f15e77]:
+                  - generic [ref=f15e78]: 
+                  - text: Central Library, 2nd Floor · 2026-12-05
+                - generic [ref=f15e79]:
+                  - generic [ref=f15e80]: Similar name
+                  - generic [ref=f15e81]: Same category
+                  - generic [ref=f15e82]: Same location
+              - generic [ref=f15e83]:
+                - generic [ref=f15e84]: 100%
+                - generic [ref=f15e85]: match
+  - contentinfo [ref=f15e86]:
+    - generic [ref=f15e87]:
+      - generic [ref=f15e88]:
+        - strong [ref=f15e89]: CampusFind
+        - text: — Smart Campus Lost & Found Management System
+      - generic [ref=f15e90]:
+        - text: BUBT · Dept. of CSE · Software Development Project IV · Group 11 ·
+        - link "About" [ref=f15e91] [cursor=pointer]:
+          - /url: /about

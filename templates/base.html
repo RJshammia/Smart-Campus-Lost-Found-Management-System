@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CampusFind{% endblock %} | CampusFind - BUBT Lost &amp; Found</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
+    <!-- All CSS/JS files are stored locally so the site works without internet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% set endpoint = request.endpoint %}
+<nav class="navbar navbar-expand-lg navbar-dark navbar-campus sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CampusFind logo" class="brand-logo">
+            <span>Campus<span class="brand-accent">Find</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1 mt-2 mt-lg-0">
+                <li class="nav-item"><a class="nav-link {% if endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link {% if endpoint == 'browse_items' %}active{% endif %}" href="{{ url_for('browse_items') }}">Browse Items</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == '/report/lost' %}active{% endif %}" href="{{ url_for('report_item', item_type='lost') }}">Report Lost</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.path == '/report/found' %}active{% endif %}" href="{{ url_for('report_item', item_type='found') }}">Report Found</a></li>
+                <li class="nav-item"><a class="nav-link {% if endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a></li>
+            </ul>
+            <ul class="navbar-nav align-items-lg-center gap-lg-2 mt-2 mt-lg-0">
+                {% if g.user %}
+                    {% if g.user.role == 'admin' %}
+                    <li class="nav-item"><a class="nav-link {% if endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Admin</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link {% if endpoint == 'my_reports' %}active{% endif %}" href="{{ url_for('my_reports') }}"><i class="bi bi-folder2-open"></i> My Reports</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> {{ g.user.name.split()[0] }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li class="px-3 py-1">
+                                <div class="fw-semibold small">{{ g.user.name }}</div>
+                                <div class="small text-muted">{{ g.user.email }}</div>
+                                <span class="badge text-bg-light border mt-1">{{ g.user.role|capitalize }}</span>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="{{ url_for('logout') }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link {% if endpoint == 'login' %}active{% endif %}" href="{{ url_for('login') }}">Login</a></li>
+                    <li class="nav-item mt-2 mt-lg-0"><a class="btn btn-accent btn-sm px-3 py-2 py-lg-1" href="{{ url_for('register') }}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container mt-3">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 small">
+        <div><strong class="text-white">CampusFind</strong> &mdash; Smart Campus Lost &amp; Found Management System</div>
+        <div>BUBT &middot; Dept. of CSE &middot; Software Development Project IV &middot; Group 11 &middot; <a href="{{ url_for('about') }}">About</a></div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

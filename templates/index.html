@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% from "_macros.html" import item_card %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="container position-relative" style="z-index:1">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="hero-badge mb-3"><i class="bi bi-mortarboard-fill"></i> Bangladesh University of Business and Technology (BUBT)</span>
+                <h1>Lost something on campus?<br><span class="hero-highlight">Let's find it together.</span></h1>
+                <p class="lead mt-3 mb-4">CampusFind helps BUBT students report lost items, post found items, get smart match suggestions and claim their belongings safely.</p>
+                <form class="search-hero mb-3" action="{{ url_for('browse_items') }}" method="get">
+                    <div class="input-group">
+                        <span class="input-group-text ps-3"><i class="bi bi-search"></i></span>
+                        <input class="form-control form-control-lg" type="search" name="q" placeholder="Search e.g. wallet, ID card, calculator..." aria-label="Search items">
+                        <button class="btn btn-navy px-4 rounded-3" type="submit">Search</button>
+                    </div>
+                </form>
+                <div class="hero-quick-links mb-4">
+                    <span class="text-white-50 me-1">Quick browse:</span>
+                    {% for quick_cat in ['ID Cards & Documents', 'Electronics', 'Wallets & Purses', 'Keys', 'Bags'] %}
+                    <a href="{{ url_for('browse_items', category=quick_cat) }}">{{ quick_cat.split(' & ')[0] }}</a>
+                    {% endfor %}
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('report_item', item_type='lost') }}" class="btn btn-danger btn-lg px-4"><i class="bi bi-exclamation-circle"></i> I Lost Something</a>
+                    <a href="{{ url_for('report_item', item_type='found') }}" class="btn btn-success btn-lg px-4"><i class="bi bi-check-circle"></i> I Found Something</a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-summary-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="fw-bold"><i class="bi bi-stars text-warning"></i> Campus Recovery Flow</span>
+                        <span class="badge bg-warning text-dark">100% Offline Ready</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <div class="hero-summary-row">
+                            <span class="hero-summary-icon bg-danger bg-opacity-25 text-white"><i class="bi bi-megaphone"></i></span>
+                            <div>
+                                <div class="fw-semibold small">Report Lost or Found</div>
+                                <div class="small text-white-50">Add item photo, location and date in seconds.</div>
+                            </div>
+                        </div>
+                        <div class="hero-summary-row">
+                            <span class="hero-summary-icon bg-warning bg-opacity-25 text-warning"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <div>
+                                <div class="fw-semibold small">Automatic Smart Matching</div>
+                                <div class="small text-white-50">Matches similar name, category and campus spot.</div>
+                            </div>
+                        </div>
+                        <div class="hero-summary-row">
+                            <span class="hero-summary-icon bg-success bg-opacity-25 text-white"><i class="bi bi-patch-check-fill"></i></span>
+                            <div>
+                                <div class="fw-semibold small">Admin-Verified Return</div>
+                                <div class="small text-white-50">Owners verify details before collecting items.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container stat-strip">
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="stat-card stat-lost">
+                <div>
+                    <div class="stat-number text-danger">{{ stats.lost }}</div>
+                    <div class="stat-label">Lost Reports</div>
+                </div>
+                <span class="stat-pill bg-danger bg-opacity-10 text-danger"><i class="bi bi-exclamation-circle"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card stat-found">
+                <div>
+                    <div class="stat-number text-success">{{ stats.found }}</div>
+                    <div class="stat-label">Found Reports</div>
+                </div>
+                <span class="stat-pill bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card stat-returned">
+                <div>
+                    <div class="stat-number">{{ stats.returned }}</div>
+                    <div class="stat-label">Items Returned</div>
+                </div>
+                <span class="stat-pill bg-warning bg-opacity-25 text-dark"><i class="bi bi-house-check"></i></span>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card">
+                <div>
+                    <div class="stat-number">{{ stats.users }}</div>
+                    <div class="stat-label">Registered Students</div>
+                </div>
+                <span class="stat-pill bg-primary bg-opacity-10 text-navy"><i class="bi bi-people"></i></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h2 class="section-title h4 mb-0"><i class="bi bi-exclamation-circle-fill text-danger"></i> Recently Lost</h2>
+            <p class="small text-muted mb-0">Latest belongings reported missing on campus</p>
+        </div>
+        <a href="{{ url_for('browse_items', type='lost') }}" class="btn btn-outline-primary btn-sm text-nowrap flex-shrink-0">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+        {% for item in recent_lost %}
+        <div class="col-sm-6 col-lg-3">{{ item_card(item) }}</div>
+        {% else %}
+        <div class="col-12"><p class="text-muted">No lost items reported yet.</p></div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end gap-2 mb-3 mt-5">
+        <div>
+            <h2 class="section-title h4 mb-0"><i class="bi bi-check-circle-fill text-success"></i> Recently Found</h2>
+            <p class="small text-muted mb-0">Items turned in by helpful BUBT students</p>
+        </div>
+        <a href="{{ url_for('browse_items', type='found') }}" class="btn btn-outline-primary btn-sm text-nowrap flex-shrink-0">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+        {% for item in recent_found %}
+        <div class="col-sm-6 col-lg-3">{{ item_card(item) }}</div>
+        {% else %}
+        <div class="col-12"><p class="text-muted">No found items reported yet.</p></div>
+        {% endfor %}
+    </div>
+
+    <div class="box mt-5">
+        <div class="text-center mb-4">
+            <h2 class="section-title h4 mb-1">How CampusFind Works</h2>
+            <p class="small text-muted mb-0">Four simple steps from reporting to safe recovery</p>
+        </div>
+        <div class="row g-3 text-center">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-icon mb-3"><i class="bi bi-person-plus"></i></div><br>
+                    <span class="step-num">Step 1</span>
+                    <h6 class="fw-bold">Register</h6>
+                    <p class="small text-muted mb-0">Sign up with your name, student ID and email.</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-icon mb-3"><i class="bi bi-megaphone"></i></div><br>
+                    <span class="step-num">Step 2</span>
+                    <h6 class="fw-bold">Report</h6>
+                    <p class="small text-muted mb-0">Post a lost or found item with a photo and location.</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-icon mb-3"><i class="bi bi-lightning-charge"></i></div><br>
+                    <span class="step-num">Step 3</span>
+                    <h6 class="fw-bold">Smart Match</h6>
+                    <p class="small text-muted mb-0">The system suggests similar items automatically.</p>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-icon mb-3"><i class="bi bi-patch-check"></i></div><br>
+                    <span class="step-num">Step 4</span>
+                    <h6 class="fw-bold">Claim</h6>
+                    <p class="small text-muted mb-0">Prove ownership; the admin approves and returns it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

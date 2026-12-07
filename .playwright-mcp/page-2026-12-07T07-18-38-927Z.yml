@@ -1,0 +1,101 @@
+- generic [active] [ref=f6e1]:
+  - navigation [ref=f6e2]:
+    - generic [ref=f6e3]:
+      - link "CampusFind logo CampusFind" [ref=f6e4] [cursor=pointer]:
+        - /url: /
+        - img "CampusFind logo" [ref=f6e5]
+        - generic [ref=f6e6]: CampusFind
+      - generic [ref=f6e7]:
+        - list [ref=f6e8]:
+          - listitem [ref=f6e9]:
+            - link "Home" [ref=f6e10] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f6e11]:
+            - link "Browse Items" [ref=f6e12] [cursor=pointer]:
+              - /url: /items
+          - listitem [ref=f6e13]:
+            - link "Report Lost" [ref=f6e14] [cursor=pointer]:
+              - /url: /report/lost
+          - listitem [ref=f6e15]:
+            - link "Report Found" [ref=f6e16] [cursor=pointer]:
+              - /url: /report/found
+          - listitem [ref=f6e17]:
+            - link "About" [ref=f6e18] [cursor=pointer]:
+              - /url: /about
+        - list [ref=f6e19]:
+          - listitem [ref=f6e20]:
+            - link " Admin" [ref=f6e21] [cursor=pointer]:
+              - /url: /admin
+              - generic [ref=f6e22]: 
+              - text: Admin
+          - listitem [ref=f6e23]:
+            - link " My Reports" [ref=f6e24] [cursor=pointer]:
+              - /url: /my-reports
+              - generic [ref=f6e25]: 
+              - text: My Reports
+          - listitem [ref=f6e26]:
+            - button " CampusFind" [ref=f6e27] [cursor=pointer]:
+              - generic [ref=f6e28]: 
+              - text: CampusFind
+            - text: 
+  - main [ref=f6e29]:
+    - generic [ref=f6e31]:
+      - heading " Report a Lost Item" [level=1] [ref=f6e32]:
+        - generic [ref=f6e33]: 
+        - text: Report a Lost Item
+      - paragraph [ref=f6e34]: Tell us what you lost. We will show you found items that look similar.
+    - generic [ref=f6e38]:
+      - generic [ref=f6e39]:
+        - generic [ref=f6e40]:
+          - generic [ref=f6e41]: 
+          - text: Lost Item Report
+        - generic [ref=f6e42]: Fields marked * are required
+      - generic [ref=f6e43]:
+        - generic [ref=f6e44]:
+          - generic [ref=f6e45]:
+            - generic [ref=f6e46]: Item Name *
+            - textbox "Item Name *" [ref=f6e47]:
+              - /placeholder: e.g. Student ID Card
+          - generic [ref=f6e48]:
+            - generic [ref=f6e49]: Category *
+            - combobox "Category *" [ref=f6e50]:
+              - option "Choose a category" [selected]
+              - option "ID Cards & Documents"
+              - option "Electronics"
+              - option "Wallets & Purses"
+              - option "Keys"
+              - option "Bags"
+              - option "Books & Stationery"
+              - option "Accessories"
+              - option "Others"
+          - generic [ref=f6e51]:
+            - generic [ref=f6e52]: Description *
+            - textbox "Description *" [ref=f6e53]:
+              - /placeholder: Colour, brand, special marks, what was inside...
+            - generic [ref=f6e54]: 0 / 1000
+          - generic [ref=f6e55]:
+            - generic [ref=f6e56]: Location *
+            - textbox "Location *" [ref=f6e57]:
+              - /placeholder: e.g. Central Library, Cafeteria, Room 405
+          - generic [ref=f6e58]:
+            - generic [ref=f6e59]: Date Lost *
+            - textbox "Date Lost *" [ref=f6e60]: 2026-12-07
+          - generic [ref=f6e61]:
+            - generic [ref=f6e62]: Photo (optional)
+            - button "Photo (optional)" [ref=f6e63] [cursor=pointer]
+            - generic [ref=f6e64]: PNG, JPG, GIF or WEBP, maximum 3 MB.
+        - generic [ref=f6e65]:
+          - button " Submit Report" [ref=f6e66] [cursor=pointer]:
+            - generic [ref=f6e67]: 
+            - text: Submit Report
+          - link "Cancel" [ref=f6e68] [cursor=pointer]:
+            - /url: /
+  - contentinfo [ref=f6e69]:
+    - generic [ref=f6e70]:
+      - generic [ref=f6e71]:
+        - strong [ref=f6e72]: CampusFind
+        - text: — Smart Campus Lost & Found Management System
+      - generic [ref=f6e73]:
+        - text: BUBT · Dept. of CSE · Software Development Project IV · Group 11 ·
+        - link "About" [ref=f6e74] [cursor=pointer]:
+          - /url: /about
